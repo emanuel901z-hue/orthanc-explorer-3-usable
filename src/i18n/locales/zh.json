@@ -2497,6 +2497,8 @@
     "errAetLength": "AE 标题最多 16 个字符。",
     "errDuplicate": "该 AE 标题已存在。",
     "moveUp": "上移 {{aet}}",
-    "moveDown": "下移 {{aet}}"
+    "moveDown": "下移 {{aet}}",
+    "edit": "编辑 {{aet}}",
+    "apply": "应用"
   }
 }

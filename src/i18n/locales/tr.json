@@ -2497,6 +2497,8 @@
     "errAetLength": "AE başlığı en fazla 16 karakterdir.",
     "errDuplicate": "Bu AE başlığı zaten var.",
     "moveUp": "{{aet}} yukarı taşı",
-    "moveDown": "{{aet}} aşağı taşı"
+    "moveDown": "{{aet}} aşağı taşı",
+    "edit": "{{aet}} düzenle",
+    "apply": "Uygula"
   }
 }

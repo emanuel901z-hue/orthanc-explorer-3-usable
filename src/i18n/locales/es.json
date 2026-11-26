@@ -2497,6 +2497,8 @@
     "errAetLength": "Un AE title tiene como máximo 16 caracteres.",
     "errDuplicate": "Ese AE title ya existe.",
     "moveUp": "Subir {{aet}}",
-    "moveDown": "Bajar {{aet}}"
+    "moveDown": "Bajar {{aet}}",
+    "edit": "Editar {{aet}}",
+    "apply": "Aplicar"
   }
 }

@@ -2497,6 +2497,8 @@
     "errAetLength": "AE タイトルは最大 16 文字です。",
     "errDuplicate": "この AE タイトルは既にあります。",
     "moveUp": "{{aet}} を上へ",
-    "moveDown": "{{aet}} を下へ"
+    "moveDown": "{{aet}} を下へ",
+    "edit": "{{aet}} を編集",
+    "apply": "適用"
   }
 }

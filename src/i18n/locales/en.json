@@ -2616,6 +2616,8 @@
     "label": "Label",
     "labelPlaceholder": "Label (e.g. house or department)",
     "add": "Add",
+    "edit": "Edit {{aet}}",
+    "apply": "Apply",
     "remove": "Remove {{aet}}",
     "moveUp": "Move {{aet}} up",
     "moveDown": "Move {{aet}} down",

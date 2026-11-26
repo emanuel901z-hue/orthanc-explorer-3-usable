@@ -2497,6 +2497,8 @@
     "errAetLength": "AE title содержит не более 16 символов.",
     "errDuplicate": "Такой AE title уже есть.",
     "moveUp": "Переместить {{aet}} вверх",
-    "moveDown": "Переместить {{aet}} вниз"
+    "moveDown": "Переместить {{aet}} вниз",
+    "edit": "Изменить {{aet}}",
+    "apply": "Применить"
   }
 }

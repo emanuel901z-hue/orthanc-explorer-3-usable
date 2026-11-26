@@ -2497,6 +2497,8 @@
     "errAetLength": "AE title لا يزيد عن 16 حرفًا.",
     "errDuplicate": "AE title موجود بالفعل.",
     "moveUp": "تحريك {{aet}} لأعلى",
-    "moveDown": "تحريك {{aet}} لأسفل"
+    "moveDown": "تحريك {{aet}} لأسفل",
+    "edit": "تحرير {{aet}}",
+    "apply": "تطبيق"
   }
 }

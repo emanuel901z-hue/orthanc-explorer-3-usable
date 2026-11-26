@@ -2616,6 +2616,8 @@
     "label": "Bezeichnung",
     "labelPlaceholder": "Bezeichnung (z. B. Haus oder Abteilung)",
     "add": "Hinzufügen",
+    "edit": "{{aet}} bearbeiten",
+    "apply": "Übernehmen",
     "remove": "{{aet}} entfernen",
     "moveUp": "{{aet}} nach oben",
     "moveDown": "{{aet}} nach unten",
