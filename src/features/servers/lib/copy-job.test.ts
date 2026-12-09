@@ -171,12 +171,13 @@ describe('looksQueuedOnly — nur eingereiht statt zugestellt?', () => {
 });
 
 describe('applyCopyNote', () => {
-  it('ergänzt Name und Geburtsdatum aus dem Journal', () => {
+  it('ergänzt Name, Geburtsdatum, Beschreibung und Studiendatum aus dem Journal', () => {
     const view = applyCopyNote(describeCopyJob(moveJob()), {
       patientName: 'MUSTERMANN^ERIKA',
       patientId: 'P-100',
       birthDate: '19470803',
       studyDescription: 'CT Thorax',
+      studyDate: '20261106',
     });
 
     expect(view).toMatchObject({
@@ -184,6 +185,7 @@ describe('applyCopyNote', () => {
       patientId: 'P-100',
       birthDate: '19470803',
       studyDescription: 'CT Thorax',
+      studyDate: '20261106',
     });
   });
 

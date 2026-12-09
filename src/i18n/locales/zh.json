@@ -2272,7 +2272,7 @@
       "other": "归档报告了问题"
     },
     "dimseLegend": "DIMSE 是源归档的响应：0x0000 = 所有子操作已送达，0xBxxx = 部分子操作失败（部分送达），0xAxxx = 被拒绝（例如目标未知），0xCxxx = 错误，0xFE00 = 已取消。",
-    "searchPlaceholder": "按姓名、出生日期、患者 ID、目标或 UID 筛选…",
+    "searchPlaceholder": "按姓名、描述、日期、患者 ID、目标或 UID 筛选…",
     "cancelJob": "取消任务",
     "retryJob": "重试任务",
     "retried": "复制任务已重新启动",

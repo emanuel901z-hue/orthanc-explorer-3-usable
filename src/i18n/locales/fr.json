@@ -2272,7 +2272,7 @@
       "other": "l'archive signale un problème"
     },
     "dimseLegend": "DIMSE est la réponse de l'archive source : 0x0000 = toutes les sous-opérations livrées, 0xBxxx = certaines sous-opérations ont échoué (livraison partielle), 0xAxxx = refusé (p. ex. destination inconnue), 0xCxxx = erreur, 0xFE00 = annulé.",
-    "searchPlaceholder": "Filtrer par nom, date de naissance, ID patient, destination ou UID…",
+    "searchPlaceholder": "Filtrer par nom, description, date, ID patient, destination ou UID…",
     "cancelJob": "Annuler la tâche",
     "retryJob": "Relancer la tâche",
     "retried": "Tâche de copie relancée",

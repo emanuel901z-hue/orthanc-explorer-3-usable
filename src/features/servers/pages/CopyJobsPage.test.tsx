@@ -599,6 +599,48 @@ describe('CopyJobsPage', () => {
     expect(screen.getByText('1.2.3')).toBeInTheDocument();
   });
 
+  it('zeigt Studienbeschreibung und Studiendatum aus dem Kopier-Journal', async () => {
+    await i18n.changeLanguage('de');
+    mockJournal.mockResolvedValue([
+      {
+        jobId: 'job-1',
+        patientName: 'MUSTERMANN^ERIKA',
+        patientId: 'P-100',
+        birthDate: '19470803',
+        studyDescription: 'CT Thorax',
+        studyDate: '20261106',
+      },
+    ]);
+    mockJobs.mockReturnValue({ data: [job()], isLoading: false, isError: false });
+
+    renderPage();
+
+    const description = await screen.findByText('CT Thorax');
+    // Studiendatum in der Schreibweise der Oberfläche, nicht als 20261106
+    expect(within(description).getByText(/06\.11\.2026/)).toBeInTheDocument();
+  });
+
+  it('findet einen Auftrag über die Studienbeschreibung', async () => {
+    await i18n.changeLanguage('de');
+    mockJournal.mockResolvedValue([
+      { jobId: 'job-1', patientName: 'MUSTERMANN^ERIKA', studyDescription: 'CT Thorax' },
+      { jobId: 'job-2', patientName: 'BEISPIEL^PAUL', studyDescription: 'MR Schädel' },
+    ]);
+    mockJobs.mockReturnValue({
+      data: [job(), job({ ID: 'job-2', Content: { TargetAet: 'JungPacs', Details: [{ DimseErrorStatus: 0 }] } })],
+      isLoading: false,
+      isError: false,
+    });
+
+    renderPage();
+    await screen.findByText('MUSTERMANN^ERIKA');
+
+    fireEvent.change(screen.getByLabelText(/filtern|filter by/i), { target: { value: 'schädel' } });
+
+    expect(screen.getByText('BEISPIEL^PAUL')).toBeInTheDocument();
+    expect(screen.queryByText('MUSTERMANN^ERIKA')).not.toBeInTheDocument();
+  });
+
   it('findet einen Auftrag über den Patientennamen', async () => {
     await i18n.changeLanguage('de');
     mockJournal.mockResolvedValue([

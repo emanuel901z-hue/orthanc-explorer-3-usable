@@ -530,7 +530,7 @@
   "copyJobs": {
     "title": "Kopieraufträge",
     "subtitle": "C-MOVE-Aufträge dieser Workstation an das Archiv — Status und Ergebnis je Studie",
-    "searchPlaceholder": "Nach Name, Geburtsdatum, Patienten-ID, Ziel oder UID filtern…",
+    "searchPlaceholder": "Nach Name, Beschreibung, Datum, Patienten-ID, Ziel oder UID filtern…",
     "cancelJob": "Auftrag abbrechen",
     "retryJob": "Auftrag erneut senden",
     "retried": "Kopierauftrag erneut gestartet",

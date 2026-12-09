@@ -530,7 +530,7 @@
   "copyJobs": {
     "title": "Copy jobs",
     "subtitle": "C-MOVE orders this workstation sent to the archive — status and result per study",
-    "searchPlaceholder": "Filter by name, birth date, patient ID, target or UID…",
+    "searchPlaceholder": "Filter by name, description, date, patient ID, target or UID…",
     "cancelJob": "Cancel job",
     "retryJob": "Retry job",
     "retried": "Copy job restarted",

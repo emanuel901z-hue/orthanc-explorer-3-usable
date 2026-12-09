@@ -2272,7 +2272,7 @@
       "other": "el archivo informa un problema"
     },
     "dimseLegend": "DIMSE es la respuesta del archivo de origen: 0x0000 = todas las suboperaciones entregadas, 0xBxxx = algunas suboperaciones fallaron (entrega parcial), 0xAxxx = rechazado (p. ej. destino desconocido), 0xCxxx = error, 0xFE00 = cancelado.",
-    "searchPlaceholder": "Filtrar por nombre, fecha de nacimiento, ID de paciente, destino o UID…",
+    "searchPlaceholder": "Filtrar por nombre, descripción, fecha, ID de paciente, destino o UID…",
     "cancelJob": "Cancelar trabajo",
     "retryJob": "Reintentar trabajo",
     "retried": "Trabajo de copia reiniciado",

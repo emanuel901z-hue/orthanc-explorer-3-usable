@@ -103,7 +103,7 @@ function sortValue(job: CopyJobView, key: SortKey): string | number | undefined 
     case 'targetAet':
       return resolveTargetLabel(job.targetAet) ?? job.targetAet;
     case 'study':
-      return job.patientName ?? job.patientId ?? job.studyInstanceUid;
+      return job.patientName ?? job.studyDescription ?? job.patientId ?? job.studyInstanceUid;
     case 'state':
       return STATE_RANK[job.state];
     case 'dimse':
@@ -259,6 +259,9 @@ export default function CopyJobsPage() {
         job.birthDate,
         job.birthDate ? formatDicomDate(job.birthDate, locale) : undefined,
         job.studyDescription,
+        // Studiendatum roh und in der Schreibweise der Oberfläche
+        job.studyDate,
+        job.studyDate ? formatDicomDate(job.studyDate, locale) : undefined,
         job.accessionNumber,
         job.studyInstanceUid,
         job.targetAet,
@@ -789,12 +792,20 @@ export default function CopyJobsPage() {
                         )}
                         <div>{job.targetAet ?? '—'}</div>
                       </TableCell>
-                      <TableCell className="text-sm font-mono max-w-[240px]">
+                      <TableCell className="text-sm font-mono max-w-[260px]">
                         <div className="font-sans text-xs font-medium truncate">{job.patientName ?? '—'}</div>
                         <div className="truncate">
                           {job.patientId ?? '—'}
                           {job.birthDate ? ` · ${formatDicomDate(job.birthDate, locale)}` : ''}
                         </div>
+                        {(job.studyDescription || job.studyDate) && (
+                          <div className="font-sans truncate" title={job.studyDescription}>
+                            {job.studyDescription ?? '—'}
+                            {job.studyDate && (
+                              <span className="text-muted-foreground"> · {formatDicomDate(job.studyDate, locale)}</span>
+                            )}
+                          </div>
+                        )}
                         <div className="text-xs text-muted-foreground break-all">{job.studyInstanceUid ?? '—'}</div>
                       </TableCell>
                       <TableCell>

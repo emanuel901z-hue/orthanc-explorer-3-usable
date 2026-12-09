@@ -2272,7 +2272,7 @@
       "other": "arşiv bir sorun bildiriyor"
     },
     "dimseLegend": "DIMSE kaynak arşivin yanıtıdır: 0x0000 = tüm alt işlemler teslim edildi, 0xBxxx = bazı alt işlemler başarısız (kısmen teslim), 0xAxxx = reddedildi (ör. hedef bilinmiyor), 0xCxxx = hata, 0xFE00 = iptal edildi.",
-    "searchPlaceholder": "Ad, doğum tarihi, hasta ID, hedef veya UID ile filtrele…",
+    "searchPlaceholder": "Ad, açıklama, tarih, hasta ID, hedef veya UID ile filtrele…",
     "cancelJob": "İşi iptal et",
     "retryJob": "İşi yeniden dene",
     "retried": "Kopyalama işi yeniden başlatıldı",

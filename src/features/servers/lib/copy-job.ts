@@ -29,6 +29,8 @@ export type CopyJobView = {
   birthDate?: string;
   /** Nur aus dem Kopier-Journal: der Job trägt keine Beschreibung. */
   studyDescription?: string;
+  /** Nur aus dem Kopier-Journal: Studiendatum (DICOM `YYYYMMDD`). */
+  studyDate?: string;
   accessionNumber?: string;
   /** DIMSE-Status der Gegenstelle, z. B. "0x0000". */
   dimseStatus?: string;
@@ -113,15 +115,16 @@ export type CopyJournalNote = {
   birthDate?: string;
   studyInstanceUid?: string;
   studyDescription?: string;
+  studyDate?: string;
   accessionNumber?: string;
   retryOf?: string;
   attempt?: number;
 };
 
 /**
- * Ergänzt die Job-Sicht um Name und Geburtsdatum aus dem Journal. Orthanc
- * reduziert den C-MOVE-Identifier auf die Haupt-Tags; ohne Journal bliebe die
- * Studie in der Liste namenlos.
+ * Ergänzt die Job-Sicht um Name, Geburtsdatum, Beschreibung und Studiendatum
+ * aus dem Journal. Orthanc reduziert den C-MOVE-Identifier auf die Haupt-Tags;
+ * ohne Journal bliebe die Studie in der Liste namen- und beschreibungslos.
  */
 export function applyCopyNote(view: CopyJobView, note?: CopyJournalNote): CopyJobView {
   if (!note) return view;
@@ -132,6 +135,7 @@ export function applyCopyNote(view: CopyJobView, note?: CopyJournalNote): CopyJo
     studyInstanceUid: note.studyInstanceUid ?? view.studyInstanceUid,
     birthDate: note.birthDate,
     studyDescription: note.studyDescription,
+    studyDate: note.studyDate,
     accessionNumber: note.accessionNumber,
     retryOf: note.retryOf,
     attempt: note.attempt,

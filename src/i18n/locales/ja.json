@@ -2272,7 +2272,7 @@
       "other": "アーカイブが問題を報告"
     },
     "dimseLegend": "DIMSE はソースアーカイブの応答です: 0x0000 = すべてのサブ操作を配信、0xBxxx = 一部のサブ操作が失敗（一部配信）、0xAxxx = 拒否（例: 宛先不明）、0xCxxx = エラー、0xFE00 = 中止。",
-    "searchPlaceholder": "氏名、生年月日、患者ID、宛先、UIDで絞り込み…",
+    "searchPlaceholder": "氏名、説明、日付、患者ID、宛先、UIDで絞り込み…",
     "cancelJob": "ジョブを中止",
     "retryJob": "ジョブを再実行",
     "retried": "コピージョブを再開しました",
