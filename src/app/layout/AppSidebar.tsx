@@ -34,6 +34,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 import { brokerApi } from '@/api/broker';
+import { hiddenJobsApi } from '@/api/hidden-jobs';
 import { useOrthancJobs } from '@/features/activity/hooks/useOrthancJobs';
 import { describeCopyJob, isMoveJob } from '@/features/servers/lib/copy-job';
 import { AboutDialog } from './AboutDialog';
@@ -68,8 +69,21 @@ export function AppSidebar() {
       : null;
 
   const { data: orthancJobs = [] } = useOrthancJobs();
+  // Ausgeblendete Aufträge zählen nicht — die Liste „Kopieraufträge“ zeigt sie
+  // ebenfalls nicht, und ein ausgeblendeter Fehlschlag würde sonst für immer
+  // als rote 1 in der Navigation stehen bleiben.
+  const { data: hiddenJobIds = [] } = useQuery({
+    queryKey: ['copy-jobs-hidden'],
+    queryFn: () => hiddenJobsApi.list(),
+    staleTime: 30_000,
+    retry: false,
+  });
   const copyJobBadge = (() => {
-    const copies = orthancJobs.filter(isMoveJob).map(describeCopyJob);
+    const hidden = new Set(hiddenJobIds);
+    const copies = orthancJobs
+      .filter(isMoveJob)
+      .map(describeCopyJob)
+      .filter((job) => !hidden.has(job.jobId));
     const running = copies.filter((job) => job.state === 'running').length;
     const failed = copies.filter((job) => job.state === 'failed').length;
     if (running > 0) {

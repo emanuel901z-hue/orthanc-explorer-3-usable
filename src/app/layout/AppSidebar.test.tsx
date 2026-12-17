@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SidebarProvider } from '@/components/ui/sidebar';
@@ -7,9 +7,34 @@ import { AppSidebar } from './AppSidebar';
 import { loadConfig, __resetConfigForTests } from '@/config/runtime';
 import i18n from '@/i18n';
 
-vi.mock('@/features/activity/hooks/useOrthancJobs', () => ({
-  useOrthancJobs: () => ({ data: [], isLoading: false, isError: false }),
+const { mockJobs, mockHidden } = vi.hoisted(() => ({
+  mockJobs: vi.fn(() => ({ data: [], isLoading: false, isError: false })),
+  mockHidden: vi.fn(() => Promise.resolve([])),
 }));
+
+vi.mock('@/features/activity/hooks/useOrthancJobs', () => ({
+  useOrthancJobs: () => mockJobs(),
+}));
+
+vi.mock('@/api/hidden-jobs', () => ({
+  hiddenJobsApi: { list: mockHidden, hide: vi.fn(), show: vi.fn() },
+}));
+
+function moveJob(id: string, state: 'Success' | 'Failure' | 'Running') {
+  return {
+    ID: id,
+    Type: 'DicomMoveScu',
+    State: state,
+    Progress: state === 'Running' ? 10 : 100,
+    CreationTime: '20261217T100000',
+    ErrorDescription: state === 'Failure' ? 'Error in the network protocol' : 'Success',
+    Content: {
+      RemoteAet: 'ARCHIVE',
+      TargetAet: 'EE2003536EAS',
+      Details: [{ DimseErrorStatus: state === 'Failure' ? 0xa801 : 0 }],
+    },
+  };
+}
 
 function renderSidebar() {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -26,6 +51,9 @@ function renderSidebar() {
 
 describe('AppSidebar', () => {
   beforeEach(async () => {
+    vi.clearAllMocks();
+    mockJobs.mockReturnValue({ data: [], isLoading: false, isError: false });
+    mockHidden.mockResolvedValue([]);
     await i18n.changeLanguage('de');
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (window as any).__OE3_CONFIG__ = {
@@ -80,5 +108,32 @@ describe('AppSidebar', () => {
 
     expect(studies).toBeGreaterThanOrEqual(0);
     expect(upload).toBeGreaterThan(studies);
+  });
+
+  it('zählt einen sichtbaren fehlgeschlagenen Auftrag als rote Zahl', async () => {
+    mockJobs.mockReturnValue({ data: [moveJob('job-1', 'Failure')], isLoading: false, isError: false });
+    renderSidebar();
+
+    const badge = await screen.findByLabelText(/1 fehlgeschlagen/i);
+    expect(badge).toHaveTextContent('1');
+    expect(badge).toHaveClass('text-destructive');
+  });
+
+  it('zählt ausgeblendete Aufträge nicht mit', async () => {
+    mockJobs.mockReturnValue({ data: [moveJob('job-1', 'Failure')], isLoading: false, isError: false });
+    mockHidden.mockResolvedValue(['job-1']);
+    renderSidebar();
+
+    await waitFor(() => expect(mockHidden).toHaveBeenCalled());
+    await waitFor(() => expect(screen.queryByLabelText(/fehlgeschlagen/i)).not.toBeInTheDocument());
+  });
+
+  it('zeigt laufende Aufträge blau statt rot', async () => {
+    mockJobs.mockReturnValue({ data: [moveJob('job-1', 'Running')], isLoading: false, isError: false });
+    renderSidebar();
+
+    const badge = await screen.findByLabelText(/1 läuft/i);
+    expect(badge).toHaveTextContent('1');
+    expect(badge).toHaveClass('text-primary');
   });
 });
